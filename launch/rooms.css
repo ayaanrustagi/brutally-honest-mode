@@ -381,6 +381,10 @@
   margin: 8px 0 14px;
   font-size: 15px;
 }
+.ends .copy .next {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
 .guide {
   background: #ffdeea;
   scroll-margin-top: 110px;

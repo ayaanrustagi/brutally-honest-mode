@@ -145,7 +145,7 @@
       );
     return block;
   });
-  $(".blocks").append(...blocks);
+  $(".blocks").replaceChildren(...blocks);
   const drop = () =>
     blocks.forEach((block, i) => {
       const column = (i * 7) % names.length;

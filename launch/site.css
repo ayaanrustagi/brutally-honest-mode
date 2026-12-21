@@ -44,6 +44,15 @@ button {
   background: none;
   cursor: pointer;
 }
+/* Words for screen readers and search engines where the page shows a drawing. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 ::selection {
   background: var(--ink);
   color: var(--cream);

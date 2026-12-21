@@ -1,14 +1,22 @@
 // Makes the store pictures and the big icons from the built extension itself.
-// Usage: node store/make.mjs (after a build)
+// Usage: node store/make.mjs (after a build), or node store/make.mjs marquee for one picture.
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const extension = path.resolve("../extension");
+const only = process.argv[2];
 const out = path.resolve("../store");
-const parts = path.resolve("../../work/parts");
+const parts = path.join(os.tmpdir(), "honest-parts");
 const HOST = "https://claude.ai"; // any built-in site: the page itself is store/chat.html
-const TYPES = { html: "text/html", css: "text/css", png: "image/png", webp: "image/webp", woff2: "font/woff2" };
+const TYPES = {
+  html: "text/html",
+  css: "text/css",
+  png: "image/png",
+  webp: "image/webp",
+  woff2: "font/woff2",
+};
 fs.mkdirSync(parts, { recursive: true });
 fs.mkdirSync(out, { recursive: true });
 
@@ -21,7 +29,8 @@ const find = (name) =>
   ].find((file) => fs.existsSync(file) && fs.statSync(file).isFile());
 async function serve(ctx) {
   await ctx.route(/^https?:/, (route) => {
-    const name = new URL(route.request().url()).pathname.slice(1) || "chat.html";
+    const name =
+      new URL(route.request().url()).pathname.slice(1) || "chat.html";
     const file = find(name);
     return file
       ? route.fulfill({ path: file, contentType: TYPES[file.split(".").pop()] })
@@ -34,10 +43,14 @@ async function shootParts() {
     headless: true,
     deviceScaleFactor: 2.5,
     viewport: { width: 480, height: 600 },
-    args: ["--disable-extensions-except=" + extension, "--load-extension=" + extension],
+    args: [
+      "--disable-extensions-except=" + extension,
+      "--load-extension=" + extension,
+    ],
   });
   await serve(ctx);
-  const worker = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
+  const worker =
+    ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
   const base = "chrome-extension://" + worker.url().split("/")[2];
   const popup = await ctx.newPage();
   await popup.setViewportSize({ width: 360, height: 560 });
@@ -46,7 +59,9 @@ async function shootParts() {
     await popup.locator(".switch label", { hasText: level }).click();
     await popup.mouse.move(180, 270);
     await popup.waitForTimeout(1900);
-    await popup.screenshot({ path: parts + "/popup-" + level.split(" ")[0].toLowerCase() + ".png" });
+    await popup.screenshot({
+      path: parts + "/popup-" + level.split(" ")[0].toLowerCase() + ".png",
+    });
   }
   const page = await ctx.newPage();
   await page.goto(HOST + "/chat.html");
@@ -63,8 +78,16 @@ async function shootParts() {
   await page.getByRole("button", { name: "Share" }).click();
   const quote = page.getByLabel("Edit the excerpt");
   for (const [style, name, text] of [
-    ["Mint", "honest", "Sample: The idea works. The plan does not. You need one date and one owner."],
-    ["Gold", "brutal", "Sample: Verdict: six goals, zero first steps. Pick one."],
+    [
+      "Mint",
+      "honest",
+      "Sample: The idea works. The plan does not. You need one date and one owner.",
+    ],
+    [
+      "Gold",
+      "brutal",
+      "Sample: Verdict: six goals, zero first steps. Pick one.",
+    ],
     ["Pink", "roast", "Sample: Your to-do list has a to-do list."],
   ]) {
     await quote.fill(text);
@@ -78,7 +101,9 @@ async function shootParts() {
 }
 async function shootScenes() {
   const browser = await chromium.launch({ channel: "chromium" });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({
+    viewport: { width: 1400, height: 900 },
+  });
   await serve(ctx);
   const page = await ctx.newPage();
   await page.goto("https://store.test/scenes.html");
@@ -88,14 +113,31 @@ async function shootScenes() {
     await Promise.all([...document.images].map((image) => image.decode()));
   });
   await page.waitForTimeout(400);
-  for (const [id, name] of [["s01", "01"], ["s02", "02"], ["s03", "03"], ["s04", "04"], ["s05", "05"], ["tile", "tile"]])
-    await page.locator("#" + id).screenshot({ path: out + "/" + name + ".png" });
+  for (const [id, name] of [
+    ["s01", "01"],
+    ["s02", "02"],
+    ["s03", "03"],
+    ["s04", "04"],
+    ["s05", "05"],
+    ["tile", "tile"],
+    ["marquee", "marquee"],
+    ["og", "og"],
+  ].filter(([, name]) => !only || name === only))
+    await page
+      .locator("#" + id)
+      .screenshot({ path: out + "/" + name + ".png" });
+  if (only) return browser.close();
   await page.evaluate(() => (document.body.style.background = "transparent"));
   for (const size of [48, 128]) {
-    await page.evaluate((zoom) => (document.querySelector("#icon").style.zoom = zoom), size / 512);
-    await page.locator("#icon").screenshot({ path: "icons/" + size + ".png", omitBackground: true });
+    await page.evaluate(
+      (zoom) => (document.querySelector("#icon").style.zoom = zoom),
+      size / 512,
+    );
+    await page
+      .locator("#icon")
+      .screenshot({ path: "icons/" + size + ".png", omitBackground: true });
   }
   await browser.close();
 }
-await shootParts();
+if (!only || !fs.existsSync(path.join(parts, "chat.png"))) await shootParts();
 await shootScenes();

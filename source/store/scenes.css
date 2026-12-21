@@ -72,6 +72,25 @@ body { width: 1280px; background: #222; }
 #tile .a { top: 14px; left: 16px; font-size: 92px; }
 #tile .b { top: 100px; left: 18px; font-size: 73px; }
 #tile .fuzz-big { left: 230px; top: 122px; width: 212px; }
+#marquee { width: 1400px; height: 560px; }
+#marquee .word { width: auto; }
+#marquee .a { top: 62px; left: 64px; font-size: 180px; }
+#marquee .b { top: 230px; left: 70px; font-size: 170px; }
+#marquee .line { position: absolute; left: 74px; bottom: 36px; margin: 0; padding: 15px 26px 17px; border-radius: 20px; background: var(--type); color: #fff8e8; font: 800 30px/1.2 Jakarta; white-space: nowrap; }
+#marquee .fuzz-big { left: 880px; top: 96px; width: 480px; }
+#marquee .c1 { left: 764px; top: 292px; width: 116px; rotate: -20deg; }
+#marquee .c2 { left: 1290px; top: 22px; width: 104px; rotate: 16deg; }
+#marquee .c3 { left: 800px; top: 440px; width: 78px; rotate: 24deg; }
 #icon { position: relative; width: 512px; height: 512px; }
 #icon .square { position: absolute; inset: 40px; border-radius: 108px; background: #ff5f95; box-shadow: inset 0 9px 0 #ffa7c4, inset 0 -18px 0 #d92a67; }
 #icon .face { position: absolute; left: 34px; top: 30px; width: 444px; }
+
+/* The picture people see when a link to the website is shared. */
+#og { width: 1200px; height: 630px; }
+#og .word { width: auto; }
+#og .a { top: 74px; left: 52px; font-size: 152px; }
+#og .b { top: 224px; left: 58px; font-size: 152px; }
+#og .line { position: absolute; left: 62px; bottom: 74px; margin: 0; padding: 15px 26px 17px; border-radius: 20px; background: var(--type); color: #fff8e8; font: 800 30px/1.2 Jakarta; white-space: nowrap; }
+#og .fuzz-big { left: 742px; top: 140px; width: 430px; }
+#og .c1 { left: 646px; top: 262px; width: 100px; rotate: -20deg; }
+#og .c2 { left: 1084px; top: 34px; width: 92px; rotate: 16deg; }

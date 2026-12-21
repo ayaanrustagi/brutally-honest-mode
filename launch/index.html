@@ -3,14 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      Make ChatGPT, Claude and Gemini brutally honest | Free Chrome extension
-    </title>
+    <title>Make ChatGPT Brutally Honest | Free Chrome Extension</title>
     <meta
       name="description"
-      content="Get straight feedback from ChatGPT, Claude, Gemini, Grok and more. Pick Honest, Brutal or Roast Me. Free Chrome extension, or copy the prompt."
+      content="Tired of ChatGPT agreeing with everything? Pick Honest, Brutal or Roast Me and get straight feedback. Works with Claude, Gemini, Grok and more. Free."
     />
     <meta name="theme-color" content="#ffabc9" />
+    <link rel="canonical" href="https://www.ayaanrustagi.com/brutally-honest/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brutally Honest Mode" />
+    <meta property="og:url" content="https://www.ayaanrustagi.com/brutally-honest/" />
+    <meta property="og:title" content="Make ChatGPT Brutally Honest | Free Chrome Extension" />
+    <meta property="og:description" content="Tired of ChatGPT agreeing with everything? Pick Honest, Brutal or Roast Me and get straight feedback. Works with Claude, Gemini, Grok and more. Free." />
+    <meta property="og:image" content="https://www.ayaanrustagi.com/brutally-honest/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Brutally Honest Mode, with its furry black character Fuzz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Brutally Honest Mode",
+  "url": "https://www.ayaanrustagi.com/brutally-honest/",
+  "image": "https://www.ayaanrustagi.com/brutally-honest/assets/og.jpg",
+  "description": "Chrome extension that gets ChatGPT, Claude, Gemini and other AI chats to give straight feedback. Pick Honest, Brutal or Roast Me.",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ayaan Rustagi",
+    "url": "https://www.ayaanrustagi.com/"
+  }
+}
+    </script>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="face.css" />
@@ -49,7 +80,8 @@
     </header>
     <main>
       <div class="reel" id="top"><section class="hero">
-        <h1 aria-label="Brutally Honest">
+        <h1>
+          <span class="unseen">Brutally Honest Mode for ChatGPT, Claude and Gemini</span>
           <svg
             viewBox="0 0 1200 368"
             aria-hidden="true"
@@ -159,7 +191,24 @@
       </section>
       <section id="ais" class="ais">
         <h2>Works on all your <em>AIs.</em></h2>
-        <ul class="blocks"></ul>
+        <ul class="blocks">
+          <li>ChatGPT</li>
+          <li>Claude</li>
+          <li>Gemini</li>
+          <li>Grok</li>
+          <li>Perplexity</li>
+          <li>Copilot</li>
+          <li>DeepSeek</li>
+          <li>Meta AI</li>
+          <li>Le Chat</li>
+          <li>Qwen</li>
+          <li>Kimi</li>
+          <li>Poe</li>
+          <li>Duck.ai</li>
+          <li>Z.ai</li>
+          <li>AI Studio</li>
+          <li>Yours?</li>
+        </ul>
         <p>
           These 15 are built in. On any other AI chat, open the popup and add it
           yourself.
@@ -199,13 +248,16 @@
           <h2>No install? <em>Copy it.</em></h2>
           <p>Paste this after your question, in any AI.</p>
           <label for="prompt">Honest prompt</label>
-          <textarea id="prompt" rows="6" readonly></textarea>
+          <textarea id="prompt" rows="6" readonly>
+Be direct and fair. Skip empty praise. Identify errors, missing information and weak logic. Agree only with good reason. Acknowledge when I am right. Never disagree for effect or invent facts or flaws. State uncertainty. No slurs or attacks on protected traits, bodies or appearance. For distress, crisis, self-harm, abuse or medical emergencies, drop this style and respond with care.</textarea
+          >
           <div class="line">
             <button class="slab slab--main" id="copy" type="button">
               Copy prompt</button
             ><span id="notice" role="status"></span>
           </div>
           <small>It changes the tone, not the facts. Still check those.</small>
+          <p class="next"><a href="chatgpt-prompt/">All 3 prompts, and how to keep them on</a></p>
         </div>
         <div class="guide" id="install-guide">
           <h2>Install it now</h2>
@@ -226,6 +278,7 @@
     <footer>
       <div class="brand"><img src="mark.svg" alt="" />Brutally Honest Mode</div>
       <small>Not affiliated with OpenAI or any other AI company.</small
+      ><a href="chatgpt-prompt/">Free prompts</a
       ><a href="privacy.html">Privacy</a>
     </footer>
     <dialog class="sheet" id="again" data-tone="brutal" aria-labelledby="again-title">
