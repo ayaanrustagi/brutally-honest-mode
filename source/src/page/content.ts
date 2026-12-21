@@ -9,7 +9,9 @@ import {
   blocked,
   editor,
   form,
+  hasChat,
   isField,
+  isStarting,
   send,
   turns,
   visible,
@@ -105,10 +107,7 @@ function wentOut(sent: Pending) {
   );
 }
 const watchesChat = () =>
-  !!q.conversation &&
-  !!document.querySelector(q.conversation) &&
-  !turns("user").length &&
-  !turns("assistant").length;
+  hasChat() && !turns("user").length && !turns("assistant").length;
 function confirm() {
   if (!pending) return;
   if (Date.now() - pending.time > 12000) {
@@ -178,7 +177,7 @@ function prepare(e: HTMLElement, edit?: HTMLElement): Added | undefined {
   const f = form(e),
     raw = read(e);
   if (!raw.trim() || (!f && !edit)) return;
-  if (watchesChat()) return;
+  if (isStarting() || watchesChat()) return;
   const button = f && send(f);
   if (!edit && ((site.strict && !button) || (button && blocked(button))))
     return;
@@ -318,9 +317,16 @@ function intercept(ev: Event) {
   if (isLate(e)) return hold(ev, e, added);
   setTimeout(() => checkEnter(e, added), ENTER_CHECK_MS);
 }
+const LOST_MS = 3500;
+const STARTING_MS = 15000;
 function sync() {
   if (!ready || failed || !chrome.runtime?.id) {
     disable();
+    return;
+  }
+  const missingFor = Date.now() - missingSince;
+  if (isStarting()) {
+    if (missingFor > STARTING_MS) disable();
     return;
   }
   confirm();
@@ -334,7 +340,7 @@ function sync() {
     !f.parentNode ||
     (site.strict && read(e).trim() && !send(f) && !streaming());
   if (isLost) {
-    const isGone = Date.now() - missingSince > 3500;
+    const isGone = missingFor > LOST_MS;
     // A site can take its box away, to ask for a sign-up. The sent messages stay tidy.
     const isWalled = !site.strict && !e && turns("user").length > 0;
     if (isWalled) decorate(level, notice);

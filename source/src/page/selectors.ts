@@ -1,27 +1,28 @@
 import { site } from "./site";
 
 // ChatGPT serves more than one page. The data-chatgpt-* and data-composer-* names were
-// read from a signed-in page on 20 Dec 2026, #mobile-composer-prompt from a logged-out one.
+// read from a signed-in page on 20 Dec 2026. #mobile-composer-prompt, data-composer-submit,
+// data-message-role and data-assistant-markdown are from the logged-out one, 21 Dec 2026.
 // The rest belong to the older page and stay for people who still get it.
 const chatgpt = {
   editor:
     "textarea#mobile-composer-prompt,#prompt-textarea[contenteditable=true],[data-composer-markdown][contenteditable=true],textarea#prompt-textarea,form textarea[name=prompt],form [contenteditable=true][role=textbox]",
   form: 'form,[data-testid="composer"]',
-  send: 'button[type=submit][data-composer-primary-action],button[data-testid=send-button],button[aria-label="Send message"],button[aria-label="Send prompt"],button#composer-submit-button[type=submit]:not([data-testid=stop-button]),button[type=submit]:not([aria-label])',
-  stop: 'button[aria-label=Stop][data-composer-primary-action],[data-testid=stop-button],button[aria-label^="Stop generating"],button[aria-label="Stop streaming"]',
-  user: "[data-chatgpt-search-unit-key$=':user'],[data-message-author-role=user],[data-turn=user],[data-testid=user-message],[data-author=user]",
+  send: 'button[type=submit][data-composer-primary-action],button[data-composer-submit]:not([data-stop-generating]),button[data-testid=send-button],button[aria-label="Send message"],button[aria-label="Send prompt"],button#composer-submit-button[type=submit]:not([data-testid=stop-button]),button[type=submit]:not([aria-label])',
+  stop: 'button[aria-label=Stop][data-composer-primary-action],button[data-stop-generating],[data-testid=stop-button],button[aria-label^="Stop generating"],button[aria-label="Stop streaming"]',
+  user: "[data-chatgpt-search-unit-key$=':user'],[data-message-role=user],[data-message-author-role=user],[data-turn=user],[data-testid=user-message],[data-author=user]",
   assistant:
-    "[data-chatgpt-assistant-response],[data-message-author-role=assistant],[data-turn=assistant],[data-testid=assistant-message],[data-author=assistant]",
-  text: "[data-message-author-role], [data-message-content], .whitespace-pre-wrap, .markdown, [data-markdown-text-style=assistant-message], [data-testid=message-content]",
+    "[data-chatgpt-assistant-response],[data-message-role=assistant]:not([data-conversation-recovery]),[data-message-author-role=assistant],[data-turn=assistant],[data-testid=assistant-message],[data-author=assistant]",
+  text: "[data-user-message-copy], [data-assistant-markdown], [data-message-author-role], [data-message-content], .whitespace-pre-wrap, .markdown, [data-markdown-text-style=assistant-message], [data-testid=message-content]",
   edit: "textarea,[contenteditable=true]",
   editSend:
     'button[type=submit],button[data-testid=save-edit-button],button[aria-label="Send"]',
   turn: 'article,section[data-testid^="conversation-turn-"],[data-turn]',
   conversation:
-    '[data-chatgpt-search-unit-key], ol[aria-label="Conversation"] > li, [data-testid^="conversation-turn-"]',
-  finished: '[data-is-streaming="false"],[data-final-response]',
+    '[data-chatgpt-search-unit-key], ol[aria-label="Conversation"] > li:not([data-conversation-recovery]), [data-testid^="conversation-turn-"]',
+  finished: '[data-is-streaming="false"],[data-final-response],[data-message-complete]',
   copy: '[data-testid=copy-turn-action-button],button[aria-label^="Copy response"],button[aria-label="Copy"]',
-  busy: "[aria-busy=true],[data-message-streaming=true],[data-is-streaming=true],.result-streaming",
+  busy: "[aria-busy=true],[data-message-streaming]:not([data-message-streaming=false]),[data-is-streaming=true],.result-streaming",
   files:
     '[data-testid^=attachment],[data-testid^=file-thumbnail],button[aria-label^="Remove file"],button[aria-label^="Remove attachment"],button[aria-label^="Remove image"]',
   fileInput: "input[type=file]",
@@ -49,6 +50,19 @@ const other: Rules = {
   assistant: site.assistant ?? NOTHING,
 };
 export const q: Rules = site.strict ? chatgpt : other;
+
+/**
+ * ChatGPT's logged-out page takes over its own markup, by position, a moment after it
+ * loads. An element of ours in there by then costs the message form its address, and
+ * Enter lands on an error page. The page sets one of these signs when it is done.
+ */
+export function isStarting() {
+  if (!site.strict || !document.querySelector("form[data-mobile-composer]"))
+    return false;
+  const { octaneHomeBehaviorReady: home, octaneConversationBehaviorReady: chat } =
+    document.documentElement.dataset;
+  return home !== "1" && chat !== "1";
+}
 
 const TYPING = "textarea,[contenteditable=true],[contenteditable=plaintext-only]";
 const MIN_EDITOR_PX = 220;
@@ -136,6 +150,16 @@ export const hasFiles = (f: HTMLElement) =>
   [...f.querySelectorAll<HTMLInputElement>(q.fileInput)].some(
     (e) => e.files?.length,
   );
+/** On the page to see, even when only the parts inside it take up room. */
+function isShown(e: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(e);
+  return e.getClientRects().length > 0 || range.getClientRects().length > 0;
+}
+/** ChatGPT keeps the last chat in the page, hidden, after New chat. That one is over. */
+export const hasChat = () =>
+  !!q.conversation &&
+  [...document.querySelectorAll<HTMLElement>(q.conversation)].some(isShown);
 /** Messages we hid ourselves because a tidy copy stands in for them. */
 export const tucked = new WeakSet<HTMLElement>();
 export function turns(role: "user" | "assistant") {

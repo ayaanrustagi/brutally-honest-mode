@@ -184,17 +184,14 @@ export async function ask(
     let dispatched = false;
     for (let i = 0; i < 45; i++) {
       const current = editor();
-      if (
-        !current ||
-        location.pathname !== route ||
-        current !== e ||
-        hasFiles(f)
-      )
-        break;
+      if (!current || location.pathname !== route || current !== e) break;
+      // Some sites only show a send button once there is something to send.
+      const box = site.strict ? f : (form(e) ?? f);
+      if (hasFiles(box)) break;
       const now = read(e);
       if (!now && dispatched) break;
       if (!equal(now, text)) break;
-      const button = send(f);
+      const button = send(box);
       if (
         !dispatched &&
         button &&

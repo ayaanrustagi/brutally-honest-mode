@@ -61,10 +61,22 @@ function shownText(e: HTMLElement) {
 }
 /** Rows of the page's own buttons that some sites keep inside the answer. */
 const BUTTON_ROWS = "[role=toolbar],[aria-label$=' actions' i]";
+/** An answer can come in pieces, with notes on the AI's thinking in between. */
+function pieces(answer: HTMLElement) {
+  const text = site.assistantText;
+  const found = text
+    ? [...answer.querySelectorAll<HTMLElement>(text)].filter(
+        (e) => !e.parentElement?.closest(text) && e.innerText.trim(),
+      )
+    : [];
+  return found.length ? found : [body(answer)];
+}
 /** The words of an answer, without the page's buttons under it. */
 function answerText(answer: HTMLElement) {
-  const e = body(answer);
-  if (site.strict) return e.innerText;
+  if (site.strict) return body(answer).innerText;
+  return pieces(answer).map(withoutButtons).join("\n\n").trim();
+}
+function withoutButtons(e: HTMLElement) {
   return [...e.querySelectorAll<HTMLElement>(BUTTON_ROWS)]
     .reverse()
     .reduce((text, row) => {

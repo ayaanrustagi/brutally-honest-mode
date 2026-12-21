@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><title>Local stand-in, not the real ChatGPT</title>
+  <!-- ChatGPT's page for people who are not signed in, as served on 21 Dec 2026. It takes
+       over its own markup by position a moment after it loads. Anything put before the form
+       by then costs the form its address, and Enter posts the message to the wrong place. -->
+  <style>
+    body { font: 16px system-ui; margin: auto; padding: 40px; max-width: 740px; }
+    form { padding: 12px; border: 1px solid #ccc; border-radius: 20px; }
+    textarea { display: block; width: 95%; min-height: 54px; font: inherit; }
+    ol { list-style: none; padding: 0; }
+  </style>
+  <div id="web-mobile-root">
+    <ol aria-label="Conversation" data-conversation-transcript role="list"></ol>
+    <div data-composer-layout>
+      <form action="/unauth-mweb/conversation" method="post" data-mobile-composer data-landing data-octane-native-draft-handoff>
+        <textarea id="mobile-composer-prompt" name="prompt" data-mobile-composer-prompt></textarea>
+        <button aria-label="Send message" data-composer-submit type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const START_MS = 1500;
+    const form = document.querySelector("form"),
+      box = document.querySelector("textarea"),
+      log = document.querySelector("ol"),
+      send = document.querySelector("[data-composer-submit]");
+    window.sent = [];
+    const row = (role, html) => {
+      const li = document.createElement("li");
+      li.dataset.messageRole = role;
+      li.innerHTML = html;
+      log.append(li);
+      return li;
+    };
+    setTimeout(() => {
+      const [first] = document.querySelector("[data-composer-layout]").children;
+      if (first !== form) form.removeAttribute("action");
+      document.documentElement.dataset.octaneHomeBehaviorReady = "1";
+    }, START_MS);
+    box.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.shiftKey) return;
+      e.preventDefault();
+      form.requestSubmit();
+    });
+    form.addEventListener("submit", (e) => {
+      if (!form.hasAttribute("action")) return;
+      e.preventDefault();
+      const text = box.value;
+      if (!text.trim()) return;
+      log.querySelector("[data-conversation-recovery]")?.remove();
+      if (window.isRefusing) {
+        row("assistant", "<h4>ChatGPT said:</h4><p>Chat stopped unexpectedly</p>").dataset.conversationRecovery = "";
+        return;
+      }
+      window.sent.push(text);
+      box.value = "";
+      row("user", '<h4>You said:</h4><div data-user-message-bubble><p data-user-message-copy dir="auto"></p></div>').querySelector("p").textContent = text;
+      const answer = row("assistant", "<h4>ChatGPT said:</h4><div data-assistant-markdown data-assistant-markdown-root><p>Sample</p></div>");
+      answer.dataset.messageStreaming = "";
+      send.dataset.stopGenerating = "";
+      setTimeout(() => {
+        delete answer.dataset.messageStreaming;
+        delete send.dataset.stopGenerating;
+        answer.querySelector("p").textContent = "Sample answer number " + window.sent.length;
+        answer.insertAdjacentHTML("beforeend", '<div data-assistant-message-actions role="group"><button type="button" data-copy-message aria-label="Copy response">Copy</button></div>');
+      }, 500);
+    });
+  </script>
+</html>

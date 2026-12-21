@@ -4,7 +4,7 @@ A free Chrome extension that gets AI chats to skip the praise. Pick **Honest**, 
 
 - **Website:** https://www.ayaanrustagi.com/brutally-honest/
 - **Privacy:** https://www.ayaanrustagi.com/brutally-honest/privacy.html
-- **Version:** 1.0.1. Not on the Chrome Web Store yet.
+- **Version:** 1.0.2. Not on the Chrome Web Store yet.
 
 Built in: ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, DeepSeek, Meta AI, Le Chat, Qwen, Kimi, Poe, Duck.ai, Z.ai and Google AI Studio. You can add any other AI chat from the popup.
 

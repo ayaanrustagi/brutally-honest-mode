@@ -20,7 +20,7 @@ it("exercises the configured worker and records only sanitized GA requests, incl
     },
     runtime: {
       id: "test",
-      getManifest: () => ({ version: "1.0.1" }),
+      getManifest: () => ({ version: "1.0.2" }),
       onInstalled: { addListener: () => {} },
       onMessage: { addListener: (f: Function) => (receive = f) },
     },

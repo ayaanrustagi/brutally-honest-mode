@@ -124,7 +124,8 @@
     "editor": "textarea#chat-input",
     "send": "button#send-message-button",
     "user": "[data-user-bubble=true]",
-    "assistant": ".chat-assistant"
+    "assistant": ".chat-assistant",
+    "assistantText": ".chat-markdown:not(.not-prose *)"
   },
   {
     "name": "Google AI Studio",

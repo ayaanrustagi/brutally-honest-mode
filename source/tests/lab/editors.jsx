@@ -18,6 +18,13 @@ document.addEventListener("submit", (e) => e.preventDefault());
 window.sent = [];
 const log = document.querySelector("#log");
 const send = document.querySelector("[data-lab-send]");
+if (replica.hidesSend) {
+  const spot = send.parentElement, look = () => {
+    const isEmpty = !document.querySelector("#mount [contenteditable]")?.innerText.trim();
+    if (isEmpty === send.isConnected) isEmpty ? send.remove() : spot.append(send);
+  };
+  new MutationObserver(look).observe(document.querySelector("#mount"), { childList: true, subtree: true, characterData: true });
+}
 const dress = (e) => Object.entries(attrs).forEach(([name, value]) => e.setAttribute(name, value));
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function say(role, text) {

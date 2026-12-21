@@ -70,7 +70,9 @@ const SITES = {
     assistant: (lines) => `<div class="Message_botMessageBubble__x"><div class="Message_selectableText__x">${lines}</div></div>`,
   },
   "duck.ai": { from: "live", kind: "react", box: 'form data-chat-footer="true"', attrs: { name: "user-prompt" }, send: 'button type="submit" aria-label="Ask"', ...plain },
-  "chat.z.ai": { from: "live", kind: "react", box: "form", attrs: { id: "chat-input" }, send: 'button type="submit" id="send-message-button" aria-label="Send Message"', user: div('class="chat-user" data-user-bubble="true"'), assistant: div('class="chat-assistant"') },
+  "chat.z.ai": { from: "live", kind: "react", box: "form", attrs: { id: "chat-input" }, send: 'button type="submit" id="send-message-button" aria-label="Send Message"', user: div('class="chat-user" data-user-bubble="true"'), 
+    assistant: (lines) => `<div class="chat-assistant markdown-prose"><div id="response-content-con"><div class="markdown-prose"><div class="not-prose"><button type="button"><span>Thought Process</span></button><div><div class="chat-markdown">What the person wants</div></div></div><div class="chat-markdown">${lines}</div></div></div></div>`,
+  },
   "aistudio.google.com": {
     from: "code", kind: "newline", box: "ms-prompt-box", sendIn: "ms-run-button", send: 'button aria-label="Run"',
     user: (lines) => `<ms-chat-turn><div class="chat-turn-container user"><ms-prompt-chunk>${lines}</ms-prompt-chunk></div></ms-chat-turn>`,
@@ -84,7 +86,8 @@ export function replicas(host, params) {
   // Gemini was serving its old editor to some people on the same day.
   if (host === "gemini.google.com" && params.has("old"))
     return {
-      ...SITES[host], kind: "quill", box: "div", attrs: { role: "textbox", "aria-label": "Enter a prompt for Gemini" },
+      // Signed in, there is no send button until something is typed (21 Dec 2026).
+      ...SITES[host], hidesSend: true, kind: "quill", box: "div", attrs: { role: "textbox", "aria-label": "Enter a prompt for Gemini" },
       user: (lines) => `<user-query><div class="query-text"><span class="cdk-visually-hidden">You said</span>${lines}</div></user-query>`,
       assistant: (lines) => `<model-response><message-content>${lines}</message-content></model-response>`,
     };

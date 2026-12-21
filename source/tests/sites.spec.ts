@@ -270,6 +270,18 @@ test("things only the real pages showed", async () => {
       })
       .toBeLessThan(6);
 
+    // New chat hides the old chat instead of taking it out of the page.
+    await gpt.p.evaluate(() => {
+      const old = document.querySelector<HTMLElement>("#log")!;
+      const fresh = document.createElement("div");
+      old.style.setProperty("display", "none", "important");
+      old.removeAttribute("id");
+      fresh.id = "log";
+      old.after(fresh);
+    });
+    await gpt.p.waitForTimeout(4500);
+    await picker(gpt.p).is("Honest");
+
     // AI Studio's send button becomes a stop button with no label of its own.
     const studio = await open(ctx, "https://aistudio.google.com/prompts/new_chat");
     await picker(studio.p).is("Honest");
@@ -312,6 +324,55 @@ test("things only the real pages showed", async () => {
       return count;
     });
     expect(blinks).toBe(0);
+  } finally {
+    await close();
+  }
+});
+
+test("ChatGPT, signed out: sends to the right place, with tags and buttons", async () => {
+  const { ctx, close } = await launch();
+  try {
+    const posts: string[] = [];
+    await ctx.route(/^https?:/, (route) => {
+      const request = route.request();
+      if (request.method() === "POST") {
+        posts.push(request.url());
+        return route.fulfill({ status: 400, body: "Bad Request" });
+      }
+      return request.resourceType() === "document"
+        ? route.fulfill({ path: "tests/signed-out.html", contentType: "text/html" })
+        : route.abort();
+    });
+    const p = await ctx.newPage();
+    await p.goto("https://chatgpt.com/");
+    const box = p.locator("textarea");
+    const sent = () => p.evaluate(() => Reflect.get(window, "sent") as string[]);
+    await picker(p).is("Honest");
+    await expect(p.locator("form")).toHaveAttribute("action", /conversation/);
+    // Its "Chat stopped unexpectedly" row is not a message. The pill stays, and so does the draft.
+    await p.evaluate(() => Reflect.set(window, "isRefusing", true));
+    await box.click();
+    await p.keyboard.type("Zero");
+    await p.keyboard.press("Enter");
+    await p.waitForTimeout(4500);
+    await picker(p).is("Honest");
+    await expect(box).toHaveValue("Zero");
+    await p.evaluate(() => Reflect.set(window, "isRefusing", false));
+    await box.fill("");
+    for (const [i, text] of ["One", "Two"].entries()) {
+      await box.click();
+      await p.keyboard.type(text);
+      await p.keyboard.press("Enter");
+      await expect(p.getByRole("button", { name: "Be real" })).toHaveCount(i + 1);
+    }
+    expect(posts).toEqual([]);
+    expect(await sent()).toEqual(["One" + suffix("Honest"), "Two"]);
+    await expect(p.locator("summary")).toHaveText("Honest mode on · Honest");
+    await p.getByRole("button", { name: "Be real" }).last().click();
+    await expect.poll(sent).toHaveLength(3);
+    expect((await sent())[2]).toBe(follow(1, 2));
+    await p.getByRole("button", { name: "Share" }).first().click();
+    await expect(p.getByLabel("Edit the excerpt")).toHaveValue("Sample answer number 1");
   } finally {
     await close();
   }
