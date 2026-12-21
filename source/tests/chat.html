@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><title>Local test page</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      margin: auto;
+      padding: 40px;
+      max-width: 740px;
+      color: #222;
+    }
+    article {
+      padding: 12px;
+      margin: 12px;
+    }
+    article[data-turn="user"] {
+      background: #eee;
+      border-radius: 18px;
+      margin-left: 80px;
+    }
+    form {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+    }
+    textarea,
+    [contenteditable] {
+      display: block;
+      width: 95%;
+      min-height: 54px;
+      font: inherit;
+    }
+    button {
+      font: inherit;
+    }
+  </style>
+  <main></main>
+  <form>
+    <textarea id="mobile-composer-prompt"></textarea
+    ><button aria-label="Send message" type="submit">Send</button>
+  </form>
+  <script>
+    const chat = document.querySelector("main"),
+      form = document.querySelector("form");
+    let editor = document.querySelector("textarea");
+    if (location.search.includes("rich")) {
+      const div = document.createElement("div");
+      div.contentEditable = "true";
+      div.id = "prompt-textarea";
+      editor.replaceWith(div);
+      editor = div;
+    }
+    window.sent = [];
+    function read() {
+      return editor.value ?? editor.innerText;
+    }
+    function set(s) {
+      if ("value" in editor) editor.value = s;
+      else editor.innerText = s;
+    }
+    function turn(role, text) {
+      const a = document.createElement("article");
+      a.dataset.turn = role;
+      const b = document.createElement("div");
+      b.dataset.messageAuthorRole = role;
+      const c = document.createElement("div");
+      c.dataset.messageContent = "";
+      c.textContent = text;
+      b.append(c);
+      a.append(b);
+      chat.append(a);
+      return a;
+    }
+    editor.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      if (!read().trim() || window.cancelled) return;
+      const value = read();
+      sent.push(value);
+      set("");
+      turn("user", value);
+      const a = turn("assistant", "Feedback sample");
+      const stop = document.createElement("button");
+      stop.dataset.testid = "stop-button";
+      stop.innerText = "Stop";
+      form.append(stop);
+      setTimeout(() => {
+        stop.remove();
+        const b = document.createElement("button");
+        b.dataset.testid = "copy-turn-action-button";
+        b.innerText = "Copy response";
+        a.append(b);
+      }, 160);
+    };
+    window.edit = () => {
+      const a = chat.querySelector("article"),
+        c = a.querySelector("[data-message-content]");
+      const input = document.createElement("textarea");
+      input.value = c.textContent;
+      const save = document.createElement("button");
+      save.type = "submit";
+      save.textContent = "Send edit";
+      save.onclick = () => {
+        c.textContent = input.value;
+        input.remove();
+        save.remove();
+      };
+      a.append(input, save);
+    };
+  </script>
+</html>

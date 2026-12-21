@@ -1,0 +1,283 @@
+.popup {
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  height: 560px;
+  padding: 14px 16px 13px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#alert {
+  margin: 8px 0 0;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--cream);
+  color: #a90d47;
+  font-weight: 800;
+}
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-top: 22px;
+}
+.scene .word.is-leaving {
+  top: 22px;
+}
+.popup .fuzz {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 206px;
+  margin-left: -103px;
+}
+.popup .pop-layer {
+  bottom: 60px;
+  left: 50%;
+}
+.popup .bubble {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: max-content;
+  max-width: 300px;
+  translate: -50% 0;
+  text-align: center;
+  transform-origin: 50% 0;
+}
+.popup .bubble::before {
+  top: -5px;
+  left: calc(50% - 7px);
+}
+.popup .candy img {
+  top: 0;
+  left: 0;
+}
+.popup .c1 {
+  width: 62px;
+  --x: -30px;
+  --y: 132px;
+  --r: -24deg;
+}
+.popup .c2 {
+  width: 50px;
+  --x: 276px;
+  --y: 236px;
+  --r: 18deg;
+}
+.popup .c3 {
+  width: 40px;
+  --x: 14px;
+  --y: 232px;
+  --r: -30deg;
+}
+.popup .c4 {
+  width: 78px;
+  --x: 280px;
+  --y: 118px;
+  --r: 14deg;
+}
+.popup[data-tone="brutal"] .c1 {
+  --x: 288px;
+  --y: 222px;
+  --r: 150deg;
+}
+.popup[data-tone="brutal"] .c2 {
+  --x: -8px;
+  --y: 122px;
+  --r: -190deg;
+}
+.popup[data-tone="brutal"] .c3 {
+  --x: 292px;
+  --y: 136px;
+  --r: 100deg;
+}
+.popup[data-tone="brutal"] .c4 {
+  --x: -34px;
+  --y: 212px;
+  --r: -140deg;
+}
+.popup[data-tone="roast"] .c1 {
+  --x: 270px;
+  --y: 104px;
+  --r: 300deg;
+}
+.popup[data-tone="roast"] .c2 {
+  --x: 8px;
+  --y: 226px;
+  --r: -380deg;
+  --s: 1.2;
+}
+.popup[data-tone="roast"] .c3 {
+  --x: 282px;
+  --y: 244px;
+  --r: 220deg;
+}
+.popup[data-tone="roast"] .c4 {
+  --x: -32px;
+  --y: 112px;
+  --r: -290deg;
+}
+.popup[data-tone="off"] .c1 {
+  --x: -8px;
+  --y: 254px;
+  --r: 60deg;
+}
+.popup[data-tone="off"] .c2 {
+  --x: 288px;
+  --y: 258px;
+  --r: 80deg;
+}
+.popup[data-tone="off"] .c3 {
+  --x: 246px;
+  --y: 268px;
+  --r: 12deg;
+}
+.popup[data-tone="off"] .c4 {
+  --x: 38px;
+  --y: 246px;
+  --r: 90deg;
+}
+.popup .switch {
+  margin-bottom: 11px;
+}
+.act {
+  display: flex;
+  gap: 10px;
+}
+.slab--main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    400 18px/1 Lilita,
+    system-ui;
+  letter-spacing: 0.01em;
+}
+.slab--square {
+  width: 50px;
+  padding: 0;
+}
+.slab--square svg {
+  width: 24px;
+  fill: var(--cream);
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.ready {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+.ready::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 100%;
+  margin: auto 0 0;
+  padding: 18px 18px 16px;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--cream);
+  color: var(--ink);
+  --type: var(--ink);
+  --track: #a88b98;
+}
+.sheet::backdrop {
+  background: #2b0d1f8c;
+}
+.sheet__head,
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sheet h2 {
+  margin: 0;
+  font:
+    400 27px/1 Lilita,
+    system-ui;
+}
+.slab--small {
+  --slab: var(--ink);
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--cream);
+  box-shadow: 0 4px 0 #13020b;
+}
+.slab--small:is(:hover, :active) {
+  box-shadow: 0 4px 0 #13020b;
+}
+.slab--small:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.setting {
+  margin: 18px 0 8px;
+  cursor: pointer;
+}
+.sheet strong,
+.sheet small {
+  display: block;
+}
+.sheet strong {
+  font-size: 16px;
+}
+.sheet small {
+  color: #715364;
+  font-size: 12.5px;
+}
+.sheet nav :is(a, button) {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 46px;
+  border-top: 2px solid #3f0c2617;
+  color: inherit;
+  font-size: 15.5px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: padding var(--small) var(--move);
+}
+.sheet nav :is(a, button)::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border: solid;
+  border-width: 2.5px 2.5px 0 0;
+  rotate: 45deg;
+}
+.sheet nav :is(a, button):hover {
+  padding-left: 7px;
+  color: #a90d47;
+}
+.sheet > small {
+  margin-top: 8px;
+}

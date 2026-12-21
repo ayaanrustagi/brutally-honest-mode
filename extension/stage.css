@@ -1,0 +1,419 @@
+/* The parts the popup and the welcome page share: rooms, slabs, the word and Fuzz. */
+@font-face {
+  font-family: Lilita;
+  src: url(art/lilita.woff2) format("woff2");
+}
+@font-face {
+  font-family: Jakarta;
+  src: url(art/jakarta.woff2) format("woff2");
+  font-weight: 200 800;
+}
+:root {
+  color-scheme: light;
+  --cream: #fff8e8;
+  --ink: #3f0c26;
+  --move: cubic-bezier(0.21, 0.06, 0.15, 0.99);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --small: 280ms;
+  --press: 90ms;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--base, #ffafcd);
+  color: var(--type, var(--ink));
+  font:
+    600 14px/1.4 Jakarta,
+    system-ui,
+    sans-serif;
+  transition: color var(--small) var(--move);
+}
+.stage:not([data-tone]) > * {
+  visibility: hidden;
+}
+:where(.stage) :where(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+/* A room: flat colour, slow rays, a little sugar. The next one opens on top of it. */
+.rooms {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--base);
+}
+.room::before {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax;
+  background: repeating-conic-gradient(#fff0 0 9deg, #fffbe42e 9deg 18deg);
+  animation: turn 90s linear infinite;
+}
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#4118291f 1px, transparent 1.3px) center / 17px
+    17px;
+}
+.room[data-tone="off"]::before {
+  background: radial-gradient(circle, #a4638566, #0000 24%);
+  animation: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    400 20px/1 Lilita,
+    system-ui;
+  letter-spacing: -0.02em;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+
+/* The word: thick candy letters with a hard side, like the launch page. */
+.word {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-family: Lilita, system-ui;
+  line-height: 0.86;
+  white-space: nowrap;
+  user-select: none;
+  rotate: -2.5deg;
+}
+.word.is-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.letter,
+.gap {
+  display: inline-block;
+  flex: none;
+  transform-origin: 50% 88%;
+  color: var(--cream);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.1em var(--type);
+  text-shadow:
+    0 0.04em var(--type),
+    0 0.075em var(--shade),
+    0 0.095em var(--type);
+}
+.letter + .letter {
+  margin-left: 0.015em;
+}
+.gap {
+  width: 0.2em;
+}
+[data-tone="off"] .letter {
+  color: #8b5a75;
+  -webkit-text-stroke-color: #2b0d1f;
+  text-shadow: 0 0.08em #2b0d1f;
+}
+
+/* Fuzz. */
+.fuzz {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fuzz::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -3%;
+  height: 9%;
+  border-radius: 50%;
+  background: var(--type);
+  opacity: 0.22;
+  filter: blur(4px);
+}
+:is(.fuzz__body, .fuzz__spin, .face, .smirk) {
+  display: block;
+}
+.fuzz__body {
+  transform-origin: 50% 92%;
+}
+.fuzz:hover .face {
+  scale: 1.04;
+}
+.fuzz .face {
+  transition:
+    transform 0.5s var(--spring),
+    scale var(--small) var(--spring);
+}
+.fuzz__spin {
+  animation: breathe 3.4s ease-in-out infinite alternate;
+}
+.pop-layer {
+  position: absolute;
+  pointer-events: none;
+}
+.sprinkle {
+  position: absolute;
+  width: 6px;
+  height: 15px;
+  margin: -7px -3px;
+  border-radius: 9px;
+  box-shadow: inset 0 -3px #320c2330;
+}
+.bubble {
+  position: relative;
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 17px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 750;
+  line-height: 1.25;
+  text-wrap: balance;
+  box-shadow: 0 3px 0 #4a0f2a2e;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+/* Sweets sit in different places in every room and swing across when it changes. */
+.candy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.candy img {
+  position: absolute;
+  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s, 1));
+  transition: transform 640ms var(--move);
+  filter: drop-shadow(1px 6px 3px #4a0f2a30);
+}
+.candy .c2 {
+  transition-delay: 40ms;
+}
+.candy .c3 {
+  transition-delay: 80ms;
+}
+.candy .c4 {
+  transition-delay: 20ms;
+}
+[data-tone="off"] .candy img {
+  filter: brightness(0.5) saturate(0.6);
+}
+
+/* Slabs: solid blocks with a side. A press pushes them all the way in. */
+.slab {
+  --slab: var(--cream);
+  --side: color-mix(in srgb, var(--type), #fff0 45%);
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  margin: 0 0 5px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--slab);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 #fff9,
+    0 5px 0 var(--side);
+  transition:
+    transform var(--small) var(--move),
+    box-shadow var(--small) var(--move);
+}
+.slab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 #fff9,
+    0 7px 0 var(--side);
+}
+.slab:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 2px 0 #fff9,
+    0 0 0 var(--side);
+  transition-duration: var(--press);
+}
+
+/* The level switch: one slab that slides to the chosen word and stretches to fit. */
+.switch {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 5px 5px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--deep);
+  box-shadow: inset 0 3px 0 #3f0c2624;
+  transition: background-color var(--small) var(--move);
+}
+.switch label {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 17px;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--small) var(--move);
+}
+.switch label span {
+  transition: transform var(--small) var(--spring);
+}
+.switch label:hover span {
+  transform: translateY(-2px);
+}
+.switch label:active span {
+  transform: scale(0.92);
+}
+.switch label:has(:checked) {
+  color: var(--base);
+}
+.switch__mark {
+  position: absolute;
+  top: 5px;
+  bottom: 8px;
+  left: 0;
+  width: var(--mark-w, 0);
+  border-radius: 17px;
+  background: var(--type);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--type), #fff 26%),
+    0 4px 0 color-mix(in srgb, var(--type), #000 38%);
+  transform: translateX(var(--mark-x, 0));
+}
+.is-placed .switch__mark {
+  transition:
+    transform var(--small) var(--move),
+    width var(--small) var(--move),
+    opacity var(--small) var(--move),
+    background-color var(--small) var(--move);
+}
+[data-empty] .switch__mark {
+  opacity: 0;
+}
+
+/* A power switch: the block stands up when it is off and slides across when on. */
+.power {
+  flex: none;
+  cursor: pointer;
+}
+.power > span {
+  display: block;
+  width: 58px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--track, #0003);
+  box-shadow: inset 0 3px 0 #0002;
+  transition: background-color var(--small) var(--move);
+}
+.power i {
+  display: block;
+  width: 25px;
+  height: 23px;
+  border-radius: 10px;
+  background: var(--cream);
+  box-shadow: 0 3px 0 #0004;
+  transition: transform var(--small) var(--spring);
+}
+.power :checked + span {
+  background: var(--type, var(--ink));
+}
+.power :checked + span i {
+  transform: translateX(25px);
+}
+.power:active i {
+  scale: 1.1 0.92;
+}
+
+:is(.slab, .stage a, .fuzz):focus-visible,
+.switch label:has(:focus-visible),
+.power :focus-visible + span {
+  outline: 3px solid var(--type, var(--ink));
+  outline-offset: 3px;
+}
+.fuzz:focus-visible {
+  border-radius: 50%;
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes breathe {
+  from {
+    translate: 0 1.5%;
+  }
+  to {
+    translate: 0 -1.5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .slab,
+  .switch,
+  .power > span {
+    border: 2px solid;
+  }
+  .switch label:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com/",
+    "hosts": ["chatgpt.com"],
+    "strict": true
+  },
+  {
+    "name": "Claude",
+    "url": "https://claude.ai/new",
+    "hosts": ["claude.ai"],
+    "editor": "[data-testid=chat-input][contenteditable=true],[data-testid=chat-input] [contenteditable=true],.ProseMirror[role=textbox]",
+    "send": "button[aria-label=\"Send message\" i],button[data-testid=send-button]",
+    "user": "[data-testid=user-message]",
+    "assistant": "[data-testid=assistant-message]",
+    "assistantText": ".standard-markdown,.prose"
+  },
+  {
+    "name": "Gemini",
+    "url": "https://gemini.google.com/app",
+    "hosts": ["gemini.google.com"],
+    "editor": "[data-test-id=prompt-input][contenteditable=true],.ql-editor[role=textbox]",
+    "send": "button[data-test-id=send-button],button[aria-label=\"Send message\"]",
+    "user": "user-query,[data-test-id=user-query]",
+    "userText": ".query-text,[data-testid=user-prompt-content]",
+    "assistant": "model-response,[data-test-id=model-response]",
+    "assistantText": "message-content"
+  },
+  {
+    "name": "Grok",
+    "url": "https://grok.com/",
+    "hosts": ["grok.com"],
+    "editor": "[data-query-bar-editor][contenteditable=true],form[data-composer-surface] [contenteditable=true]",
+    "send": "button[data-testid=chat-submit]",
+    "user": "[data-testid=user-message]",
+    "userText": "[data-bubble-text]",
+    "assistant": "[data-testid=assistant-message]",
+    "assistantText": "[data-response-markdown]"
+  },
+  {
+    "name": "Perplexity",
+    "url": "https://www.perplexity.ai/",
+    "hosts": ["www.perplexity.ai"],
+    "editor": "[data-composer] [contenteditable=true][role=textbox],[data-lexical-editor=true][role=textbox]",
+    "send": "button[aria-label=Submit]",
+    "user": "[data-message-bubble=right]",
+    "userText": "[data-renderer=lm]",
+    "assistant": "[data-workflow-final-text]",
+    "assistantText": "[data-renderer=lm]"
+  },
+  {
+    "name": "Copilot",
+    "url": "https://copilot.microsoft.com/",
+    "hosts": ["copilot.microsoft.com", "copilot.com", "www.copilot.com"],
+    "user": "[data-content=user-message]"
+  },
+  {
+    "name": "DeepSeek",
+    "url": "https://chat.deepseek.com/",
+    "hosts": ["chat.deepseek.com"],
+    "editor": "textarea",
+    "send": "[role=button].ds-button--primary.ds-button--filled",
+    "user": ".ds-message:not(:has(.ds-markdown))",
+    "assistant": ".ds-message:has(.ds-markdown)",
+    "assistantText": ".ds-assistant-message-main-content,.ds-markdown"
+  },
+  {
+    "name": "Meta AI",
+    "url": "https://www.meta.ai/",
+    "hosts": ["www.meta.ai"],
+    "editor": "input[aria-label=\"Ask Meta AI\"],[contenteditable=true][role=textbox],textarea",
+    "send": "button[aria-label=Send]",
+    "user": "[data-message-id$=_user]",
+    "userText": "[data-slot=text],.whitespace-pre-wrap",
+    "assistant": "[data-message-id$=_assistant]"
+  },
+  {
+    "name": "Le Chat",
+    "url": "https://chat.mistral.ai/chat",
+    "hosts": ["chat.mistral.ai"],
+    "editor": ".ProseMirror[contenteditable=true],textarea",
+    "user": "[data-message-author-role=user]",
+    "userText": ".select-text",
+    "assistant": "[data-message-author-role=assistant]",
+    "assistantText": "[data-message-part-type=answer]"
+  },
+  {
+    "name": "Qwen",
+    "url": "https://chat.qwen.ai/",
+    "hosts": ["chat.qwen.ai"],
+    "editor": "textarea.message-input-textarea",
+    "send": "button.send-button",
+    "user": ".chat-user-message"
+  },
+  {
+    "name": "Kimi",
+    "url": "https://www.kimi.com/",
+    "hosts": ["www.kimi.com", "kimi.com"],
+    "editor": ".chat-input-editor[contenteditable=true]",
+    "send": ".send-button-container",
+    "user": ".chat-content-item-user"
+  },
+  {
+    "name": "Poe",
+    "url": "https://poe.com/",
+    "hosts": ["poe.com"],
+    "editor": "textarea",
+    "user": "[class^=Message_humanMessageBubble]",
+    "userText": "[class^=Message_selectableText]",
+    "assistant": "[class^=Message_botMessageBubble]",
+    "assistantText": "[class^=Message_selectableText]"
+  },
+  {
+    "name": "Duck.ai",
+    "url": "https://duck.ai/",
+    "hosts": ["duck.ai"],
+    "editor": "textarea[name=user-prompt]",
+    "send": "form[data-chat-footer] button[type=submit]"
+  },
+  {
+    "name": "Z.ai",
+    "url": "https://chat.z.ai/",
+    "hosts": ["chat.z.ai"],
+    "editor": "textarea#chat-input",
+    "send": "button#send-message-button",
+    "user": "[data-user-bubble=true]",
+    "assistant": ".chat-assistant"
+  },
+  {
+    "name": "Google AI Studio",
+    "url": "https://aistudio.google.com/",
+    "hosts": ["aistudio.google.com"],
+    "editor": "ms-prompt-box textarea",
+    "send": "ms-prompt-box ms-run-button button",
+    "stop": "ms-run-button button[aria-label*=Stop i],ms-run-button button[aria-label*=\"Cancel generation\" i]",
+    "user": ".chat-turn-container.user",
+    "userText": "ms-prompt-chunk",
+    "assistant": ".chat-turn-container.model:has(ms-prompt-chunk > ms-text-chunk)",
+    "assistantText": "ms-text-chunk"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Brutally Honest Mode for ChatGPT, Claude & Gemini",
+  "version": "1.0.1",
+  "description": "Straight feedback from ChatGPT, Claude, Gemini, Grok and more. Pick Honest, Brutal or Roast Me and turn replies into cards.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Brutally Honest Mode"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "short_name": "Honest Mode"
+}

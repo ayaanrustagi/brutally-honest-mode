@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Make ChatGPT, Claude and Gemini brutally honest | Free Chrome extension
+    </title>
+    <meta
+      name="description"
+      content="Get straight feedback from ChatGPT, Claude, Gemini, Grok and more. Pick Honest, Brutal or Roast Me. Free Chrome extension, or copy the prompt."
+    />
+    <meta name="theme-color" content="#ffabc9" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="face.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="rooms.css" />
+  </head>
+  <body class="home" data-tone="honest">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="chrome" viewBox="0 0 24 24">
+          <g stroke="currentColor" fill="none" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 8h9M8.6 14 4 6M15.5 14 11 22" />
+          </g>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path
+            d="M5 19 19 5M6 5H19V18"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="bar">
+      <a class="brand" href="#top" aria-label="Brutally Honest Mode home"
+        ><img src="mark.svg" alt="" />Honest Mode</a
+      >
+      <nav><a href="#demo">Try it</a><a href="#free">Free prompt</a></nav>
+      <a class="btn install" href="#install-guide"
+        ><svg aria-hidden="true"><use href="#chrome" /></svg>Get for Chrome</a
+      >
+    </header>
+    <main>
+      <div class="reel" id="top"><section class="hero">
+        <h1 aria-label="Brutally Honest">
+          <svg
+            viewBox="0 0 1200 368"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <g id="letters" paint-order="stroke fill" stroke-linejoin="round"><path d="M149.9 51.0L149.9 51.0Q149.9 73.6 126.5 85.3L126.5 85.3Q139.2 89.3 147.8 98.8Q156.4 108.4 156.4 125.9Q156.4 143.4 140.9 153.6Q125.4 163.8 96.6 163.8L96.6 163.8L35.1 163.8Q30.7 163.8 27.9 161.3Q25 158.8 25 154.7L25 154.7L25 15.6Q25 13.2 25.9 12.4Q26.8 11.7 29.7 11.7L29.7 11.7L89.0 11.7Q149.9 11.7 149.9 51.0ZM80.4 46.9L75.0 46.9L75.0 75.3L76.3 75.3Q101.2 75.3 101.2 61.4L101.2 61.4Q101.2 53.8 96.4 50.3Q91.6 46.9 80.4 46.9L80.4 46.9ZM80.4 101L75.0 101L75.0 129.3L79.6 129.3Q90.8 129.3 96.0 125.8Q101.2 122.3 101.2 114.7Q101.2 107.1 96.4 104.0Q91.6 101 80.4 101L80.4 101Z"/>
+<path d="M229.0 111.4L229.0 160.8Q229.0 164.3 204.3 164.3L204.3 164.3Q179.3 164.3 179.3 161L179.3 161L179.3 19.3Q179.3 11.7 188.9 11.7L188.9 11.7L238.6 11.7Q307.1 11.7 307.1 56.2L307.1 56.2Q307.1 69.7 300.8 80.7Q294.6 91.7 283.1 98.2L283.1 98.2L315.9 143.8Q313.9 149.0 302.4 155.8L302.4 155.8Q286.8 165.1 276.6 165.1Q266.5 165.1 261.5 159.0L261.5 159.0L237.1 111.4L229.0 111.4ZM234.5 50.1L229.0 50.1L229.0 82.7L230.3 82.7Q255.0 82.7 255.0 65.6L255.0 65.6Q255.0 57.7 250.2 53.9Q245.4 50.1 234.5 50.1L234.5 50.1Z"/>
+<path d="M420.5 114.3L420.5 16.0Q420.5 11.7 448.8 11.7Q477.0 11.7 477.0 16.0L477.0 16.0L477.0 115.8Q477.0 138.0 458.0 152.0Q439.0 166 405.6 166Q372.1 166 351.2 151.5Q330.2 137.1 330.2 112.5L330.2 112.5L330.2 16.2Q330.2 11.9 358.5 11.9Q386.7 11.9 386.7 16.2L386.7 16.2L386.7 114.3Q386.7 118.6 392.2 121.2L392.2 121.2Q397.9 123.8 404.2 123.8Q410.4 123.8 415.5 121.4Q420.5 119.0 420.5 114.3L420.5 114.3Z"/>
+<path d="M579.8 51.2L579.8 160.3Q579.8 164.7 554.0 164.7Q528.3 164.7 528.3 160.3L528.3 160.3L528.3 51.2L497.1 51.2Q492.6 51.2 490.8 41.2L490.8 41.2Q490.0 36.4 490.0 31.4Q490.0 26.4 490.8 21.7L490.8 21.7Q492.6 11.7 497.1 11.7L497.1 11.7L610.3 11.7Q614.7 11.7 616.5 21.7L616.5 21.7Q617.3 26.4 617.3 31.4Q617.3 36.4 616.5 41.2L616.5 41.2Q614.7 51.2 610.3 51.2L610.3 51.2L579.8 51.2Z"/>
+<path d="M750.5 164.3L750.5 164.3Q727.9 164.3 726.1 158.2L726.1 158.2L717.5 130.1L676.1 130.1L668.5 157.1Q667.0 163.8 643.6 163.8L643.6 163.8Q631.1 163.8 625.1 162.6Q619.1 161.4 619.1 160.8L619.1 160.8L665.2 13.6Q665.2 11.9 700.8 11.9Q736.5 11.9 736.5 13.6L736.5 13.6L781.5 161Q781.5 162.5 769.5 163.4Q757.5 164.3 750.5 164.3ZM696.6 57.5L682.6 102.5L709.9 102.5L698.2 57.5L696.6 57.5Z"/>
+<path d="M798.7 151.0L798.7 151.0L798.7 15.8Q798.7 11.2 825.1 11.2Q851.5 11.2 851.5 15.8L851.5 15.8L851.5 122.3L891.6 122.3Q896.2 122.3 898.1 132.5L898.1 132.5Q898.8 137.5 898.8 142.7Q898.8 148.0 898.1 153.4L898.1 153.4Q896.0 163.8 891.3 163.8L891.3 163.8L811.1 163.8Q805.4 163.8 802.0 159.9Q798.7 156.0 798.7 151.0Z"/>
+<path d="M914.5 151.0L914.5 151.0L914.5 15.8Q914.5 11.2 940.9 11.2Q967.3 11.2 967.3 15.8L967.3 15.8L967.3 122.3L1007.4 122.3Q1012.0 122.3 1013.9 132.5L1013.9 132.5Q1014.6 137.5 1014.6 142.7Q1014.6 148.0 1013.9 153.4L1013.9 153.4Q1011.8 163.8 1007.1 163.8L1007.1 163.8L926.9 163.8Q921.2 163.8 917.8 159.9Q914.5 156.0 914.5 151.0Z"/>
+<path d="M1092.5 63.2L1114.3 18.8Q1117.7 11.2 1147.6 11.2L1147.6 11.2Q1155.2 11.2 1165.4 12.1Q1175.7 13.0 1174.9 14.3L1174.9 14.3L1120.8 105.1L1120.8 158.2Q1120.8 161.9 1106.5 163.4L1106.5 163.4Q1099.2 164.3 1092.2 164.3Q1085.2 164.3 1078.1 163.6L1078.1 163.6Q1063.8 162.1 1063.8 158.2L1063.8 158.2L1063.8 106.4L1007.9 14.7Q1006.8 13.4 1018.5 12.2Q1030.3 11 1038.3 11L1038.3 11Q1070.3 11 1073.5 18.8L1073.5 18.8L1092.5 63.2Z"/><path d="M282.7 193.7L282.7 336.2Q282.7 339.8 256.2 339.8Q229.7 339.8 229.7 336.2L229.7 336.2L229.7 286.6L193.0 286.6L193.0 336.2Q193.0 339.8 166.5 339.8Q140 339.8 140 336.2L140 336.2L140 193.3Q140 188.7 166.5 188.7Q193.0 188.7 193.0 193.3L193.0 193.3L193.0 243.9L229.7 243.9L229.7 193.7Q229.7 190.7 242.8 189.4L242.8 189.4Q249.7 188.9 256.2 188.9L256.2 188.9L269.6 189.4Q282.7 190.7 282.7 193.7L282.7 193.7Z"/>
+<path d="M389.6 342Q352.8 342 329.5 322.2Q306.3 302.3 306.3 264.3Q306.3 226.2 329.8 206.6Q353.3 187 390.4 187Q427.5 187 450.3 206.3Q473.2 225.6 473.2 264.7Q473.2 303.8 449.8 322.9Q426.5 342 389.6 342ZM389.7 228.4Q377.1 228.4 368.6 237.9Q360.1 247.4 360.1 264.5Q360.1 281.6 368.2 290.8Q376.4 300.0 389.6 300.0Q402.9 300.0 411.1 290.7Q419.4 281.4 419.4 264.2Q419.4 246.9 410.9 237.7Q402.3 228.4 389.7 228.4Z"/>
+<path d="M640.5 193.0L640.5 335.1Q640.5 339.6 615.9 339.6Q591.2 339.6 589.1 336.4L589.1 336.4L545.3 269.1L545.3 336.2Q545.3 340.1 521.0 340.1Q496.8 340.1 496.8 336.2L496.8 336.2L496.8 192.0Q496.8 188.7 517.5 188.7L517.5 188.7Q525.6 188.7 536.5 189.9Q547.4 191.1 549.8 194.3L549.8 194.3L591.7 260.7L591.7 193.0Q591.7 188.9 616.1 188.9Q640.5 188.9 640.5 193.0L640.5 193.0Z"/>
+<path d="M720.8 248.9L754.6 248.9Q759.6 248.9 759.6 264.0L759.6 264.0Q759.6 268.5 758.4 274.6Q757.3 280.8 754.1 280.8L754.1 280.8L720.8 280.8L720.8 302.3L769.1 302.3Q773.5 302.3 775.1 311.8L775.1 311.8Q775.9 315.9 775.9 320.6Q775.9 325.2 774.3 332.5Q772.7 339.8 769.1 339.8L769.1 339.8L679.4 339.8Q669.4 339.8 669.4 333.2L669.4 333.2L669.4 194.5Q669.4 188.9 675.4 188.9L675.4 188.9L769.3 188.9Q774.8 188.9 774.8 208.0Q774.8 227.1 769.3 227.1L769.3 227.1L720.8 227.1L720.8 248.9Z"/>
+<path d="M808.2 287.2L808.2 287.2Q813.1 290.5 825.3 296.1Q837.5 301.7 848.7 301.7Q859.8 301.7 859.8 294.6L859.8 294.6Q859.8 291.3 856.7 288.9Q853.5 286.4 845.1 283.1Q836.8 279.9 832.6 278.1Q828.4 276.2 821.4 272.0Q814.5 267.8 810.8 263.3L810.8 263.3Q800.3 251.0 800.3 232.1Q800.3 213.1 817.5 200.0Q834.7 187 862.5 187L862.5 187Q881.4 187 897.4 190.3Q913.4 193.7 913.9 199.1L913.9 199.1Q913.9 199.7 913.9 200.4L913.9 200.4Q913.9 207.9 908.1 219.4Q902.3 231.0 900.0 232.3L900.0 232.3Q883.2 225.2 869.9 225.2Q856.7 225.2 856.7 232.9L856.7 232.9Q856.7 237.7 866.4 241.3L866.4 241.3Q868.5 242.2 872.4 243.7Q876.4 245.2 881.5 247.3Q886.6 249.3 892.5 252.4Q898.4 255.6 905.2 260.7L905.2 260.7Q919.1 271.5 919.1 289.2L919.1 289.2Q919.1 312.3 903.6 326.9Q888.2 341.6 855.9 342L855.9 342Q840.2 342 827.4 339.8Q814.7 337.7 805.3 331.4Q795.8 325.2 795.8 316.3Q795.8 307.5 799.8 298.8Q803.7 290.0 808.2 287.2Z"/>
+<path d="M1022.2 228.2L1022.2 336.4Q1022.2 340.7 996.3 340.7Q970.3 340.7 970.3 336.4L970.3 336.4L970.3 228.2L938.8 228.2Q934.3 228.2 932.5 218.3L932.5 218.3Q931.7 213.5 931.7 208.6Q931.7 203.6 932.5 198.9L932.5 198.9Q934.3 188.9 938.8 188.9L938.8 188.9L1052.9 188.9Q1057.4 188.9 1059.2 198.9L1059.2 198.9Q1060 203.6 1060 208.6Q1060 213.5 1059.2 218.3L1059.2 218.3Q1057.4 228.2 1052.9 228.2L1052.9 228.2L1022.2 228.2Z"/></g>
+            </defs>
+            <use href="#letters" class="depth" y="14" />
+            <use href="#letters" class="rim" y="6" />
+            <use href="#letters" class="icing" />
+          </svg>
+        </h1>
+        <div class="candy" aria-hidden="true">
+          <span class="sweet pop"><img alt="" src="assets/pop.webp" /></span>
+          <span class="sweet peach"
+            ><img alt="" src="assets/peach.webp"
+          /></span>
+          <span class="sweet mint"><img alt="" src="assets/mint.webp" /></span>
+          <span class="sweet bean"><img alt="" src="assets/bean.webp" /></span>
+          <span class="sweet heart"
+            ><img alt="" src="assets/heart.webp"
+          /></span>
+          <span class="sweet little"
+            ><img alt="" src="assets/bean.webp"
+          /></span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="character">
+          <div class="bob">
+            <div class="face" aria-hidden="true">
+              <div class="eyes"><i></i><i></i></div>
+              <div class="smirk"></div>
+            </div>
+          </div>
+          <div class="shadow"></div>
+        </div>
+        <div class="lower">
+          <div class="pitch">
+            <h2>Make your AI brutally honest.</h2>
+            <p id="summary" aria-live="polite">
+              Get fair feedback on your work, without the empty praise.
+            </p>
+          </div>
+          <div class="modes" role="group" aria-label="Preview a feedback level">
+            <button data-index="0" aria-pressed="true">Honest</button
+            ><button data-index="1" aria-pressed="false">Brutal</button
+            ><button data-index="2" aria-pressed="false">Roast Me</button>
+          </div>
+          <div class="act">
+            <a class="btn install" id="install" href="#install-guide"
+              ><svg aria-hidden="true"><use href="#chrome" /></svg>Install for
+              Chrome<svg aria-hidden="true"><use href="#arrow" /></svg></a
+            ><span>Free. No extra account or API key.</span>
+          </div>
+        </div>
+        <a class="scroll" href="#demo" aria-label="See how it works"
+          ><svg
+            viewBox="0 0 22 24"
+            width="18"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M11 2v19M3 13l8 8 8-8" /></svg
+        ></a>
+      </section></div>
+      <section id="demo" class="room" data-tone="honest">
+        <div class="room__floor" aria-hidden="true"></div>
+        <iframe
+          class="popup"
+          src="demo/popup.html"
+          title="The extension popup. Pick a level."
+          width="360"
+          height="560"
+        ></iframe>
+        <div class="try">
+          <h2>Press a level.</h2>
+          <p>That's the real popup. This chat is an example.</p>
+          <div class="chat">
+            <p class="mine">Is my essay ready to turn in?</p>
+            <details class="chip">
+              <summary><img src="mark.svg" alt="" /><span id="level"></span></summary>
+              <p id="example"></p>
+            </details>
+            <small>Sample reply</small>
+            <p class="reply" id="reply" aria-live="polite"></p>
+            <div class="after">
+              <button class="slab" type="button" id="real">Be real</button
+              ><button class="slab" type="button" data-opens="share">Share</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="ais" class="ais">
+        <h2>Works on all your <em>AIs.</em></h2>
+        <ul class="blocks"></ul>
+        <p>
+          These 15 are built in. On any other AI chat, open the popup and add it
+          yourself.
+        </p>
+      </section>
+      <section id="features" class="more">
+        <h2>What else it does.</h2>
+        <div class="tiles">
+          <button class="tile" type="button" data-tone="brutal" data-opens="again">
+            <span class="face" aria-hidden="true"
+              ><span class="eyes"><i></i><i></i></span><span class="smirk"></span
+            ></span>
+            <strong>Be real</strong><span>For replies that are still too soft</span>
+          </button>
+          <button class="tile" type="button" data-tone="roast" data-opens="share">
+            <span class="face" aria-hidden="true"
+              ><span class="eyes"><i></i><i></i></span><span class="smirk"></span
+            ></span>
+            <strong>Share the burn</strong><span>Turn a line into a card</span>
+          </button>
+          <button class="tile" type="button" data-tone="honest" data-opens="seen">
+            <span class="face" aria-hidden="true"
+              ><span class="eyes"><i></i><i></i></span><span class="smirk"></span
+            ></span>
+            <strong>No secrets</strong><span>Read every word it adds</span>
+          </button>
+          <button class="tile" type="button" data-tone="off" data-opens="off">
+            <span class="face" aria-hidden="true"
+              ><span class="eyes"><i></i><i></i></span><span class="smirk"></span
+            ></span>
+            <strong>Off is off</strong><span>Back to normal in one switch</span>
+          </button>
+        </div>
+      </section>
+      <section id="free" class="ends">
+        <div class="copy" data-tone="honest">
+          <h2>No install? <em>Copy it.</em></h2>
+          <p>Paste this after your question, in any AI.</p>
+          <label for="prompt">Honest prompt</label>
+          <textarea id="prompt" rows="6" readonly></textarea>
+          <div class="line">
+            <button class="slab slab--main" id="copy" type="button">
+              Copy prompt</button
+            ><span id="notice" role="status"></span>
+          </div>
+          <small>It changes the tone, not the facts. Still check those.</small>
+        </div>
+        <div class="guide" id="install-guide">
+          <h2>Install it now</h2>
+          <ol>
+            <li>
+              <a href="brutally-honest-mode.zip" download>Download the ZIP</a>
+              and unzip it.
+            </li>
+            <li>
+              Go to <code>chrome://extensions</code> and turn on Developer mode.
+            </li>
+            <li>Press Load unpacked and pick the folder.</li>
+            <li>Open a fresh tab with your AI.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="brand"><img src="mark.svg" alt="" />Brutally Honest Mode</div>
+      <small>Not affiliated with OpenAI or any other AI company.</small
+      ><a href="privacy.html">Privacy</a>
+    </footer>
+    <dialog class="sheet" id="again" data-tone="brutal" aria-labelledby="again-title">
+      <div class="sheet__inside">
+        <h2 class="candy-word" id="again-title">BE REAL</h2>
+        <p>One press asks your AI to try again, weakest points first. The draft you were typing stays in the box.</p>
+        <button class="slab" type="button" data-close>Got it</button>
+      </div>
+      <div class="face sheet__fuzz" aria-hidden="true"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div>
+    </dialog>
+    <dialog class="sheet" id="share" data-tone="roast" aria-labelledby="share-title">
+      <div class="sheet__inside">
+        <h2 class="candy-word" id="share-title">SHARE IT</h2>
+        <p>Pick a line, edit it and save it as a story or a square. It is made on your computer and nothing gets posted for you.</p>
+        <button class="slab" type="button" data-close>Got it</button>
+      </div>
+      <div class="sheet__cards" aria-hidden="true"><img src="assets/card-honest.webp" alt="" loading="lazy" /><img src="assets/card-brutal.webp" alt="" loading="lazy" /><img src="assets/card-roast.webp" alt="" loading="lazy" /></div>
+    </dialog>
+    <dialog class="sheet" id="seen" data-tone="honest" aria-labelledby="seen-title">
+      <div class="sheet__inside">
+        <h2 class="candy-word" id="seen-title">NO SECRETS</h2>
+        <p>It works by adding a short note to your message. Open the chip under any message you sent and you can read all of it.</p>
+        <button class="slab" type="button" data-close>Got it</button>
+      </div>
+      <div class="face sheet__fuzz" aria-hidden="true"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div>
+    </dialog>
+    <dialog class="sheet" id="off" data-tone="off" aria-labelledby="off-title">
+      <div class="sheet__inside">
+        <h2 class="candy-word" id="off-title">OFF</h2>
+        <p>Flip the switch. Your next message tells the AI to go back to normal. Your account settings never change.</p>
+        <button class="slab" type="button" data-close>Got it</button>
+      </div>
+      <div class="face sheet__fuzz" aria-hidden="true"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div>
+    </dialog>
+    <script src="site.js"></script>
+    <script src="motion.js"></script>
+    <script src="rooms.js"></script>
+  </body>
+</html>

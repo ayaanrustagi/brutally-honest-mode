@@ -1,0 +1,32 @@
+{
+  "name": "brutally-honest-mode",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "vitest run --coverage",
+    "e2e": "npm run build && playwright test",
+    "pictures": "npm run build && node store/make.mjs",
+    "zip": "npm run build && node package.mjs"
+  },
+  "devDependencies": {
+    "@lexical/plain-text": "^0.54.0",
+    "@playwright/test": "^1.66.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "lexical": "^0.54.0",
+    "prettier": "^3.10.3",
+    "quill": "^2.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

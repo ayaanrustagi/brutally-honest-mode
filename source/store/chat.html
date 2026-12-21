@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Neutral sample chat for the store pictures</title>
+<style>
+  @font-face { font-family: Jakarta; src: url(/jakarta.woff2); font-weight: 200 800; }
+  body { margin: 0; padding: 24px 26px; width: 480px; box-sizing: border-box; background: #fff; color: #2b1a24; font: 500 17px/1.5 Jakarta, system-ui; }
+  .me { width: fit-content; max-width: 80%; margin: 0 0 18px auto; padding: 13px 18px 9px; border-radius: 22px 22px 6px 22px; background: #f3ebef; }
+  .tag { margin: 0 0 6px; color: #8a7280; font-size: 13px; font-weight: 700; }
+  .them p { margin: 0 0 10px; }
+  .them b { font-weight: 800; }
+  .card { margin-top: 6px; padding: 14px 16px; border: 2px solid #e7d6de; border-radius: 22px; background: #fff; }
+  [contenteditable] { min-height: 28px; outline: 0; }
+  .row { display: flex; justify-content: flex-end; }
+  .go { width: 38px; height: 38px; border: 0; border-radius: 13px; background: #2b1a24; }
+  .go::after { content: ""; display: block; width: 11px; height: 11px; margin: 4px auto 0; border: solid #fff; border-width: 3px 0 0 3px; rotate: 45deg; }
+</style>
+<div id="log"></div>
+<div class="card"><div class="ProseMirror" role="textbox" contenteditable="true" data-testid="chat-input"></div><div class="row"><button class="go" aria-label="Send message"></button></div></div>
+<script>
+  const box = document.querySelector("[contenteditable]"), log = document.querySelector("#log");
+  document.querySelector(".go").onclick = () => {
+    log.insertAdjacentHTML("beforeend", '<div class="me" data-testid="user-message"><div></div></div>');
+    log.lastChild.firstChild.textContent = box.innerText;
+    box.textContent = "";
+    log.insertAdjacentHTML("beforeend", '<p class="tag">Sample reply</p><div class="them" data-testid="assistant-message"><p><b>Verdict: good topic, slow start.</b></p><p>1. Your first four lines say nothing. Cut them.<br>2. You never pick a side. Pick one.<br>3. The best line is buried in paragraph five. Move it up.</p></div>');
+  };
+</script>

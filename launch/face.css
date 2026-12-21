@@ -1,0 +1,114 @@
+.face {
+  position: relative;
+  aspect-ratio: 1;
+  background: url(assets/fuzz.webp) center/contain no-repeat;
+  transform: rotate(-8deg);
+  transition: transform 0.5s cubic-bezier(0.16, 1.45, 0.44, 1);
+}
+.eyes {
+  position: absolute;
+  inset: 32% 24% 34%;
+  display: flex;
+  gap: 3%;
+  align-items: center;
+  justify-content: center;
+  animation: blink 6s 1.1s infinite;
+}
+.eyes i {
+  display: block;
+  position: relative;
+  width: 48%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 41% 34%,
+    #fff 13%,
+    #fffdf1 48%,
+    #e0d6c7 71%,
+    #7b645b 94%
+  );
+  box-shadow: 2px 5px 9px #0906047a;
+  transition:
+    clip-path 0.32s,
+    transform 0.32s,
+    height 0.35s;
+  clip-path: polygon(-10% -3%, 110% -3%, 110% 120%, -10% 120%);
+}
+.eyes i + i {
+  height: 89%;
+  transform: translateY(5%);
+}
+.eyes i:before {
+  content: "";
+  position: absolute;
+  inset: 19% 17% 19% 25%;
+  border-radius: 55%;
+  background:
+    radial-gradient(circle at 31% 21%, #fff 0 6%, transparent 8%),
+    radial-gradient(ellipse at 40% 23%, #363338, #080709 49%, #1d1714);
+  transform: translate(var(--dx, 0%), var(--dy, 0%));
+  transition: transform 0.12s ease-out;
+}
+.eyes i + i:before {
+  left: 17%;
+  right: 25%;
+}
+[data-tone="brutal"] .face {
+  transform: rotate(3deg) scale(1.04);
+}
+[data-tone="brutal"] .eyes i,
+[data-tone="roast"] .eyes i {
+  height: 100%;
+  transform: none;
+  clip-path: polygon(-10% 4%, 110% 38%, 110% 115%, -10% 115%);
+}
+[data-tone="brutal"] .eyes i + i,
+[data-tone="roast"] .eyes i + i {
+  clip-path: polygon(-10% 38%, 110% 4%, 110% 115%, -10% 115%);
+}
+[data-tone="roast"] .face {
+  transform: rotate(-13deg) scale(1.07);
+}
+[data-tone="roast"] .eyes i:first-child {
+  clip-path: polygon(-10% 10%, 110% 10%, 110% 115%, -10% 115%);
+  transform: translateY(-9%);
+}
+.smirk {
+  position: absolute;
+  top: 68%;
+  left: 46%;
+  width: 16%;
+  height: 7%;
+  background: #fff7e2;
+  border-radius: 5% 5% 90% 90%;
+  transform: scale(0);
+  transition: transform 0.3s;
+}
+[data-tone="roast"] .smirk {
+  transform: rotate(-9deg) scale(1);
+}
+[data-tone="off"] .eyes {
+  animation: none;
+  transform: scaleY(0.12);
+}
+@keyframes blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .eyes,
+  .eyes i,
+  .eyes i:before,
+  .smirk {
+    transition: none;
+    animation: none;
+  }
+}

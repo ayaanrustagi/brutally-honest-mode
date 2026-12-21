@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meet Brutally Honest Mode</title>
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="face.css" />
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body class="welcome stage">
+    <div class="rooms" aria-hidden="true"></div>
+    <header class="brand">
+      <img src="icons/48.png" alt="" />Brutally Honest Mode
+    </header>
+    <main>
+      <div class="word" data-tallest="250" aria-hidden="true"></div>
+      <div class="candy" aria-hidden="true">
+        <img class="c1" src="art/mint.webp" alt="" />
+        <img class="c2" src="art/heart.webp" alt="" />
+        <img class="c3" src="art/bean.webp" alt="" />
+        <img class="c4" src="art/peach.webp" alt="" />
+      </div>
+      <section class="intro">
+        <h1>Less flattery.<br />Better feedback.</h1>
+        <p>
+          Pick a level, open your AI and send your question as usual. Works on
+          ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, DeepSeek and more.
+        </p>
+        <label class="setting"
+          ><span class="power"
+            ><input
+              type="checkbox"
+              role="switch"
+              class="sr"
+              id="analytics"
+              aria-label="Share anonymous analytics" /><span aria-hidden="true"
+              ><i></i></span></span
+          ><span
+            ><strong>Share anonymous analytics (optional)</strong
+            ><small
+              >Google Analytics gets a random install ID, feature events, level,
+              version and card size. Never chat text or page addresses.</small
+            ></span
+          ></label
+        >
+      </section>
+      <section class="middle">
+        <span class="pop-layer" aria-hidden="true"></span>
+        <button class="fuzz" type="button" aria-label="Poke Fuzz">
+          <span class="fuzz__body"
+            ><span class="fuzz__spin"
+              ><span class="face"
+                ><span class="eyes"><i></i><i></i></span
+                ><span class="smirk"></span></span></span
+          ></span>
+        </button>
+        
+        <p class="bubble" role="status"></p>
+        <fieldset class="switch">
+          <legend class="sr">Feedback level</legend>
+          <span class="switch__mark" aria-hidden="true"></span>
+          <label
+            ><input class="sr" type="radio" name="level" value="Honest" /><span
+              >Honest</span
+            ></label
+          >
+          <label
+            ><input class="sr" type="radio" name="level" value="Brutal" /><span
+              >Brutal</span
+            ></label
+          >
+          <label
+            ><input
+              class="sr"
+              type="radio"
+              name="level"
+              value="Roast Me"
+            /><span>Roast Me</span></label
+          >
+        </fieldset>
+      </section>
+      <section class="try">
+        <div class="pass">
+          <span class="pass__slot" aria-hidden="true"></span>
+          <p class="pass__question">
+            <small>Your message</small>What's the weakest part of my essay?
+          </p>
+          <details>
+            <summary>
+              <span
+                ><small>We add</small><b id="picked">Honest</b></span
+              >
+            </summary>
+            <p id="prompt"></p>
+          </details>
+        </div>
+        <p class="fine">
+          It goes on your first message, when you switch levels, and every eight
+          messages. You can always open the chip and read it. AI can still make
+          mistakes.
+        </p>
+        <a class="slab slab--main" href="https://chatgpt.com/" rel="noreferrer"
+          >Open ChatGPT</a
+        >
+        <p class="fine">Not affiliated with OpenAI or any other AI company.</p>
+      </section>
+    </main>
+    <script src="welcome.js"></script>
+  </body>
+</html>

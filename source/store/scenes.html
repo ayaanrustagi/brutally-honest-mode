@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Store pictures</title>
+<link rel="stylesheet" href="/stage.css" />
+<link rel="stylesheet" href="/face.css" />
+<link rel="stylesheet" href="/scenes.css" />
+<body>
+  <section class="shot" id="s01" data-tone="berry">
+    <h2 class="word one">HOW BLUNT?</h2>
+    <img class="pop left" src="/parts/popup-honest.png" /><img class="pop right" src="/parts/popup-roast.png" /><img class="pop mid" src="/parts/popup-brutal.png" />
+  </section>
+  <section class="shot" id="s02" data-tone="honest">
+    <h2 class="word two">ALL YOUR AIs</h2>
+    <div class="blocks"></div>
+    <div class="fuzz-big"><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></div>
+    <p class="line">15 built in. Add your own.</p>
+  </section>
+  <section class="shot" id="s03" data-tone="roast">
+    <h2 class="word three a">NO SUGAR</h2><h2 class="word three b">COATING</h2>
+    <div class="fuzz-big peek"><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></div>
+    <img class="chat" src="/parts/chat.png" />
+    <img class="bit c1" src="/art/mint.webp" /><img class="bit c2" src="/art/heart.webp" /><img class="bit c3" src="/art/bean.webp" />
+  </section>
+  <section class="shot" id="s04" data-tone="brutal">
+    <div class="half nice" data-tone="off"><h2 class="word">NICE</h2><div class="fuzz-big"><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></div></div>
+    <h2 class="word real">REAL</h2>
+    <div class="fuzz-big angry"><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></div>
+    <p class="says first"><small>Example, mode off</small>Great essay! You could maybe tighten the intro a little.</p>
+    <p class="says second"><small>Example, Brutal</small>Your intro says nothing. Cut four lines and pick a side.</p>
+  </section>
+  <section class="shot" id="s05" data-tone="roast">
+    <h2 class="word five">SHARE THE BURN</h2>
+    <img class="card left" src="/parts/card-honest.png" /><img class="card right" src="/parts/card-brutal.png" /><img class="card mid" src="/parts/card-roast.png" />
+    <img class="bit c1" src="/art/mint.webp" /><img class="bit c2" src="/art/peach.webp" /><img class="bit c3" src="/art/bean.webp" />
+  </section>
+  <section class="shot" id="tile" data-tone="roast">
+    <h2 class="word a">BRUTALLY</h2><h2 class="word b">HONEST</h2>
+    <div class="fuzz-big"><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></div>
+  </section>
+  <section id="icon" data-tone="brutal"><div class="square"></div><div class="face"><span class="eyes"><i></i><i></i></span><span class="smirk"></span></div></section>
+  <script>
+    document.querySelectorAll(".word").forEach((word) => {
+      word.setAttribute("aria-label", word.textContent);
+      word.replaceChildren(...[...word.textContent].map((letter) => {
+        const span = document.createElement("span");
+        span.className = letter === " " ? "gap" : "letter";
+        span.textContent = letter.trim();
+        return span;
+      }));
+    });
+    const names = ["ChatGPT", "Claude", "Gemini", "Grok", "Perplexity", "Copilot", "DeepSeek", "Meta AI", "Le Chat", "Qwen", "Poe", "Kimi"];
+    document.querySelector(".blocks").replaceChildren(...names.map((name, i) => {
+      const block = document.createElement("span");
+      block.textContent = name;
+      block.style.setProperty("--i", i);
+      return block;
+    }));
+  </script>
+</body>

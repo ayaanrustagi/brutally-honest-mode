@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brutally Honest Mode</title>
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="face.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup stage">
+    <div class="rooms" aria-hidden="true"></div>
+    <header class="top">
+      <span class="brand"><img src="icons/48.png" alt="" />Honest Mode</span>
+      <label class="power">
+        <input
+          type="checkbox"
+          role="switch"
+          class="sr"
+          aria-label="Enable feedback"
+          id="enabled"
+        />
+        <span aria-hidden="true"><i></i></span>
+      </label>
+    </header>
+    <p role="alert" id="alert" hidden>Update needed</p>
+    <p class="sr" role="status">Feedback level: <b id="current">Honest</b></p>
+    <div class="scene">
+      <div class="word" data-tallest="104" aria-hidden="true"></div>
+      <div class="candy" aria-hidden="true">
+        <img class="c1" src="art/mint.webp" alt="" />
+        <img class="c2" src="art/heart.webp" alt="" />
+        <img class="c3" src="art/bean.webp" alt="" />
+        <img class="c4" src="art/peach.webp" alt="" />
+      </div>
+      <span class="pop-layer" aria-hidden="true"></span>
+        <button class="fuzz" type="button" aria-label="Poke Fuzz">
+        <span class="fuzz__body"
+          ><span class="fuzz__spin"
+            ><span class="face"
+              ><span class="eyes"><i></i><i></i></span
+              ><span class="smirk"></span></span></span
+        ></span>
+      </button>
+      
+      <p class="bubble" role="status"></p>
+    </div>
+    <fieldset class="switch">
+      <legend class="sr">Feedback level</legend>
+      <span class="switch__mark" aria-hidden="true"></span>
+      <label
+        ><input class="sr" type="radio" name="level" value="Honest" /><span
+          >Honest</span
+        ></label
+      >
+      <label
+        ><input class="sr" type="radio" name="level" value="Brutal" /><span
+          >Brutal</span
+        ></label
+      >
+      <label
+        ><input class="sr" type="radio" name="level" value="Roast Me" /><span
+          >Roast Me</span
+        ></label
+      >
+    </fieldset>
+    <footer class="act">
+      <a
+        class="slab slab--main"
+        id="go"
+        href="https://chatgpt.com/"
+        target="_blank"
+        rel="noreferrer"
+        >Open ChatGPT</a
+      >
+      <button class="slab slab--main" type="button" id="add" hidden></button>
+      <p class="ready" id="ready" hidden></p>
+      <button
+        class="slab slab--square"
+        type="button"
+        id="more"
+        aria-haspopup="dialog"
+        aria-label="Settings"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+          <circle cx="16" cy="7" r="2.6" />
+          <circle cx="8" cy="17" r="2.6" />
+        </svg>
+      </button>
+    </footer>
+    <dialog class="sheet" id="sheet" aria-label="Settings">
+      <div class="sheet__head">
+        <h2>Settings</h2>
+        <button class="slab slab--small" type="button" id="done">Done</button>
+      </div>
+      <label class="setting"
+        ><span
+          ><strong>Anonymous analytics</strong
+          ><small>Off by default. Never your chats.</small></span
+        ><span class="power"
+          ><input
+            type="checkbox"
+            role="switch"
+            class="sr"
+            id="analytics"
+            aria-label="Anonymous analytics" /><span aria-hidden="true"
+            ><i></i></span></span
+      ></label>
+      <nav>
+        <a href="welcome.html" target="_blank">How it works</a>
+        <button type="button" id="forget" hidden>Stop on this site</button>
+        <a id="feedback" target="_blank" rel="noreferrer">Send feedback</a>
+        <a id="review" hidden target="_blank" rel="noreferrer"
+          >Leave a review</a
+        >
+      </nav>
+      <small>Not affiliated with OpenAI or any other AI company.</small>
+    </dialog>
+    <script src="popup.js"></script>
+  </body>
+</html>
