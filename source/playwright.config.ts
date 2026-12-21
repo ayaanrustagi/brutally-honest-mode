@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests",
@@ -6,5 +8,5 @@ export default defineConfig({
   workers: 5,
   fullyParallel: true,
   reporter: "list",
-  outputDir: "../../work/test-results",
+  outputDir: join(tmpdir(), "honest-test-results"),
 });

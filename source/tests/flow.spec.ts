@@ -45,7 +45,7 @@ test("install, typing, cadence, switches, edits, routes, review gate and network
     ).toHaveAttribute("href", "https://chatgpt.com/");
     await welcome.locator(".setting").click();
     await expect(welcome.getByRole("switch")).toBeChecked();
-    await welcome.screenshot({ path: "../../work/welcome.png" });
+    await welcome.screenshot({ path: test.info().outputPath("welcome.png") });
     const popup = await ctx.newPage();
     await popup.goto(base + "/popup.html");
     await expect(popup.locator("#review")).toBeHidden();
@@ -61,7 +61,7 @@ test("install, typing, cadence, switches, edits, routes, review gate and network
     await power.click();
     await pick.is("Honest");
     await popup.screenshot({
-      path: "../../work/popup.png",
+      path: test.info().outputPath("popup.png"),
       clip: { x: 0, y: 0, width: 360, height: 560 },
     });
     await p.bringToFront();

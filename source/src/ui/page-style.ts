@@ -53,8 +53,8 @@ output{font-size:12px;color:var(--dim)}
 /* The chip in a sent message. */
 details{white-space:normal;color:var(--dim);overflow-wrap:anywhere;font-size:12.5px}
 details[open] summary{margin-bottom:9px}
-.original{white-space:pre-wrap;overflow-wrap:anywhere}
-summary{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:7px 0 4px;padding:3px 11px 3px 6px;border-radius:10px;
+.original{white-space:pre-wrap;overflow-wrap:break-word}
+summary{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:7px 0 4px;padding:3px 11px 3px 6px;border-radius:10px;white-space:nowrap;
  background:var(--base);color:var(--type);box-shadow:0 2px 0 var(--shade);font-size:12px;font-weight:750;list-style:none;transition:transform .2s var(--spring)}
 summary::-webkit-details-marker{display:none}
 summary:hover{transform:translateY(-1px)}

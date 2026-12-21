@@ -22,9 +22,10 @@ const SITES = {
     assistant: (text, i) => `<section data-testid="conversation-turn-${i}" data-turn="assistant"><div data-message-author-role="assistant"><div class="markdown">${text}</div></div><button data-testid="copy-turn-action-button" aria-label="Copy">Copy</button></section>`,
   },
   "claude.ai": {
-    from: "code", kind: "tiptap", attrs: { role: "textbox", "data-testid": "chat-input" },
+    // The bubble was read from the signed-in page on 21 Dec 2026.
+    from: "live", kind: "tiptap", hugs: true, attrs: { role: "textbox", "data-testid": "chat-input" },
     send: 'button aria-label="Send message"',
-    user: div('data-testid="user-message"'),
+    user: (lines) => `<article role="article"><div data-cds="UserMessage"><div class="cds-message-bubble"><div class="cds-message-foldable"><div class="cds-user-message-body"><div data-testid="user-message">${lines}</div></div></div></div></div></article>`,
     assistant: (lines) => `<div data-testid="assistant-message"><div class="standard-markdown">${lines}</div></div>`,
   },
   "gemini.google.com": {

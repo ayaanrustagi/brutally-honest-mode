@@ -30,6 +30,22 @@ const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function say(role, text) {
   const lines = replica.raw ? escape(text) : text.split("\n").filter(Boolean).map((line) => "<p>" + escape(line) + "</p>").join("");
   log.insertAdjacentHTML("beforeend", replica[role](lines, log.children.length));
+  if (replica.hugs && role === "user") hug(log.lastElementChild.querySelector(".cds-message-bubble"));
+}
+/** Claude measures the words on screen, fixes the bubble to that width, and folds what is too tall. */
+function hug(bubble) {
+  const body = bubble.querySelector(".cds-user-message-body"), fold = body.parentElement;
+  const range = document.createRange(), padding = 32, tall = 200;
+  new ResizeObserver(() => {
+    const words = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    let left = Infinity, right = -Infinity;
+    while (words.nextNode()) {
+      range.selectNodeContents(words.currentNode);
+      for (const line of range.getClientRects()) { left = Math.min(left, line.left); right = Math.max(right, line.right); }
+    }
+    bubble.style.maxWidth = Math.ceil(Math.max(0, right - left)) + padding + "px";
+    fold.toggleAttribute("data-cds-folded", fold.scrollHeight > tall);
+  }).observe(body);
 }
 function deliver(text, clear) {
   if (!text.trim() || window.blocked) return;

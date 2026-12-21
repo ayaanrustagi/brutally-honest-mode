@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Brutally Honest Mode for ChatGPT, Claude & Gemini",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Straight feedback from ChatGPT, Claude, Gemini, Grok and more. Pick Honest, Brutal or Roast Me and turn replies into cards.",
   "permissions": [
     "storage",

@@ -237,6 +237,59 @@ test("ChatGPT, signed in: editing an old message keeps one note", async () => {
   }
 });
 
+test("Claude's bubble keeps its width when the words are tucked away", async () => {
+  const { ctx, close } = await launch();
+  try {
+    const { p, say, errors } = await open(ctx, "https://claude.ai/new");
+    await picker(p).choose("Roast Me");
+    const short = "how is my plan to sell ice in winter?";
+    await say(short);
+    const bubble = p.locator(".cds-message-bubble").first(),
+      height = async (selector: string) =>
+        (await p.locator(selector).first().boundingBox())!.height;
+    await expect(p.locator(".original").first()).toHaveText(short);
+    await p.waitForTimeout(700);
+    // One line of words, one line of tag, and nothing behind "Show more".
+    expect(await height(".original")).toBeLessThan(34);
+    expect(await height("summary")).toBeLessThan(34);
+    await expect(p.locator("[data-cds-folded]")).toHaveCount(0);
+
+    // A long message still stops where the page wants it to.
+    await picker(p).choose("Brutal");
+    await say("Is this a good idea for a small shop near a school? ".repeat(6));
+    const long = p.locator(".cds-message-bubble").last();
+    await expect(p.locator("summary")).toHaveCount(2);
+    await p.waitForTimeout(700);
+    const [a, b, row] = await Promise.all(
+      [bubble, long, p.locator("[data-cds=UserMessage]").last()].map((e) =>
+        e.boundingBox(),
+      ),
+    );
+    expect(a!.width).toBeGreaterThan(230);
+    expect(b!.width).toBeGreaterThan(a!.width);
+    expect(b!.width).toBeLessThanOrEqual(row!.width * 0.85 + 1);
+
+    // The page draws a message again while its bubble is still measured from nothing.
+    await p.locator("[data-testid=user-message] p").first().evaluate((line) => {
+      line.textContent += " ";
+    });
+    await p.waitForTimeout(700);
+    expect(await height("summary")).toBeLessThan(34);
+    expect(await height(".original")).toBeLessThan(34);
+
+    // Claude measures again whenever the window changes size.
+    for (const width of [560, 1100]) {
+      await p.setViewportSize({ width, height: 720 });
+      await p.waitForTimeout(500);
+      expect(await height("summary")).toBeLessThan(34);
+      expect(await height(".original")).toBeLessThan(34);
+    }
+    expect(errors.filter((e) => !e.includes("ResizeObserver"))).toEqual([]);
+  } finally {
+    await close();
+  }
+});
+
 test("things only the real pages showed", async () => {
   const { ctx, close } = await launch();
   try {

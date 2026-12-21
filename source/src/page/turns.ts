@@ -15,6 +15,7 @@ import { SPRING, play } from "../ui/motion";
 import { paintTone, toneOf } from "../ui/tones";
 import { ask } from "./composer";
 import { remembered } from "./memory";
+import { boxesAround, dropRoom, keepRoom } from "./room";
 import { site } from "./site";
 import { q, body, editor, turns, tucked, streaming, dark } from "./selectors";
 
@@ -109,6 +110,7 @@ function wear(copy: HTMLElement, e: HTMLElement) {
 function restore(e: HTMLElement) {
   const item = chips.get(e);
   if (!item) return;
+  dropRoom(item.node);
   item.node.remove();
   e.style.display = item.display;
   tucked.delete(e);
@@ -156,6 +158,7 @@ function collapse(turn: HTMLElement, e = body(turn)) {
     { duration: 380, easing: SPRING },
   );
   chips.set(e, { node, text, original, display: e.style.display });
+  const around = boxesAround(e);
   e.style.display = "none";
   tucked.add(e);
   // Hidden, the message gives its own rules back instead of measured sizes.
@@ -167,6 +170,7 @@ function collapse(turn: HTMLElement, e = body(turn)) {
     maxWidth,
     alignSelf,
   });
+  keepRoom(node, around);
 }
 /** Places that repeat a message without being it: lists of chats, titles, drafts. */
 const NOT_A_MESSAGE =
